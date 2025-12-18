@@ -1,0 +1,23 @@
+import random
+
+hedef_urun = input("Almak istediğiniz ürünün adı nedir? ")
+mevcut_birikim = float(input(f"{hedef_urun} ürün için ne kadar biriktirdiniz "))
+aylik_gelir = float(input("aylık geliriniz "))
+
+piyasa_fiyati = random.randint(100, 10000)
+
+print("-" * 35)
+print(f"Araştırmalarımıza göre {hedef_urun} şu an {piyasa_fiyati} TL.")
+print("-" * 35)
+
+if mevcut_birikim >= piyasa_fiyati:
+    artankalan = mevcut_birikim - piyasa_fiyati
+    print(f"SONUÇ: Paran yetiyor! Ürünü hemen alabilirsin.")
+    print(f"Alışverişten sonra cebinde {artankalan} TL kalacak.")
+else:
+    eksik_tutar = piyasa_fiyati - mevcut_birikim
+    kalan_ay = eksik_tutar / aylik_gelir
+
+    print(f"SONUÇ: Mevcut birikimin bu ürün için yetersiz.")
+    print(f"Eksik olan miktar: {eksik_tutar} TL")
+    print(f"Bu hızla biriktirmeye devam edersen {round(kalan_ay, 1)} ay sonra alabilirsin.")
